@@ -23,7 +23,7 @@ def validate_transfer_amount(amount, remaining_limit: int = MONTHLY_LIMIT) -> di
     if amount <= 0:
         return {"valid": False, "error": "Amount must be positive"}
 
-    if amount > remaining_limit:
+    if amount >= remaining_limit:
         return {"valid": False, "error": "Monthly limit exceeded"}
 
     return {"valid": True, "amount": amount}
